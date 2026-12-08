@@ -1,5 +1,6 @@
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from 'react';
 import {
   ActivityIndicator,
@@ -13,12 +14,15 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from "react-native-svg";
+import { auth } from "../../firebaseConfig";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function App() {
 
   // set variable
+
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -26,9 +30,10 @@ export default function App() {
   const [passwordError, setPasswordError] = useState(false);
   const [focused, setFocused] = useState<"email" | "password" | null>(null);
   const [loading, setLoading] = useState(false);
+  const [userError, setUserError] = useState(false);
   const router = useRouter();
-
-
+  
+  
   const handleLogin = () => {
     const emailInvalid = !EMAIL_REGEX.test(email.trim());
     const passwordInvalid = password.length === 0;
@@ -36,11 +41,22 @@ export default function App() {
     setPasswordError(passwordInvalid);
     if (emailInvalid || passwordInvalid) return;
 
+    
     setLoading(true);
-    setTimeout(() => {
+    signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      // Signed in 
       setLoading(false);
-      router.replace("/home"); {/* ini ganti jadi home */}
-    }, 1200);
+      const user = userCredential.user;
+      router.replace("/home")
+      // ...
+    })
+    .catch((error) => {
+      if(!emailError)
+      if(error.code === "auth/invalid-credential") setUserError(true);
+      setLoading(false);
+    });
+    
   };
 
   const inputClass = (field: "email" | "password", hasError: boolean) =>
@@ -100,6 +116,11 @@ export default function App() {
                   Please enter a valid email address.
                 </Text>
               )}
+              {userError && (
+                <Text className="mt-1 font-jakarta text-label-sm text-error">
+                  User not registered yet.
+                </Text>
+              )}
             </View>
 
             <Text className="mt-4 font-jakarta-medium text-label-sm text-on-surface mb-2">
@@ -156,6 +177,7 @@ export default function App() {
                 <Text className="font-jakarta-semibold text-label-lg text-on-primary">
                   Login
                 </Text>
+
               )}
             </Pressable>
 

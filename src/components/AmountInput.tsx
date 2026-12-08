@@ -61,7 +61,6 @@ export default function AmountInput({ value, onChange, error = false }: Props) {
           </View>
         </Pressable>
 
-        {/* Input asli: transparan, menutupi seluruh area angka */}
         <TextInput
           ref={inputRef}
           value={value}
