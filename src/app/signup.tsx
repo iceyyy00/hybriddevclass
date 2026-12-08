@@ -1,5 +1,6 @@
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 import {
     ActivityIndicator,
@@ -13,6 +14,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
+import { auth } from "../../firebaseConfig";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -45,10 +47,18 @@ export default function SignupScreen() {
             return;
         }
         setLoading(true);
-        setTimeout(() => {
-            setLoading(false);
-            router.replace("/"); // akun "terdaftar", kembali ke halaman login
-        }, 1200);
+
+        createUserWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                // Signed in 
+                setLoading(false);
+                const user = userCredential.user;
+                router.replace("/home");
+            })
+            .catch((error) => {
+                setLoading(false);
+                console.error(error);
+            });
     };
 
     const inputClass = (field: Field, hasError: boolean) =>

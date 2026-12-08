@@ -2,6 +2,9 @@
 
 Moneo adalah prototipe aplikasi mobile pencatat keuangan pribadi yang dibuat dengan React Native. Seluruh data bersifat statis dan autentikasi belum diimplementasikan.
 
+
+LINK VIDEO UNTUK AUTHTENTICATION : [drive.google.com/drive/folders/15ZQmTG8rGdDCR8rLTNhgcyC-AomGTEH0?usp=sharing](https://drive.google.com/drive/folders/15ZQmTG8rGdDCR8rLTNhgcyC-AomGTEH0?usp=sharing)
+
 ## Identitas
 
 - Nama: Laurentius Ryan Dofani Pradita
@@ -105,15 +108,15 @@ Mahasiswa dan pekerja muda yang ingin mengatur keuangan harian dengan cara yang 
 
 ### Pemetaan Kebutuhan ke Layar dan Komponen
 
-| No | Kebutuhan | Layar | Komponen |
-|----|-----------|-------|----------|
-| 1 | Daftar dan masuk | Auth | Formulir Login dan Signup |
-| 2 | Lihat saldo, income, expenses | Halaman Utama | Ringkasan saldo, pemasukan, dan pengeluaran |
-| 3 | Pantau budget bulanan | Halaman Utama | Kartu budget bulanan dengan progress bar |
-| 4 | Lihat transaksi terbaru | Halaman Utama | Daftar transaksi terbaru |
-| 5 | Lihat rincian transaksi | Detail | DetailRow dan DeleteConfirmModal |
-| 6 | Catat pengeluaran baru | Add Expense | AmountInput, CategoryChip, dan PickerField |
-| 7 | Lihat pengeluaran per kategori | Halaman Utama | Rincian pengeluaran per kategori dengan progress bar |
+| No | Kebutuhan                      | Layar         | Komponen                                             |
+| -- | ------------------------------ | ------------- | ---------------------------------------------------- |
+| 1  | Daftar dan masuk               | Auth          | Formulir Login dan Signup                            |
+| 2  | Lihat saldo, income, expenses  | Halaman Utama | Ringkasan saldo, pemasukan, dan pengeluaran          |
+| 3  | Pantau budget bulanan          | Halaman Utama | Kartu budget bulanan dengan progress bar             |
+| 4  | Lihat transaksi terbaru        | Halaman Utama | Daftar transaksi terbaru                             |
+| 5  | Lihat rincian transaksi        | Detail        | DetailRow dan DeleteConfirmModal                     |
+| 6  | Catat pengeluaran baru         | Add Expense   | AmountInput, CategoryChip, dan PickerField           |
+| 7  | Lihat pengeluaran per kategori | Halaman Utama | Rincian pengeluaran per kategori dengan progress bar |
 
 ### Alasan Keputusan Desain
 
@@ -125,7 +128,7 @@ Di layar Add Expense, nominal ditampilkan besar di atas dan kategori dibuat beru
 
 Di layar Detail, semua informasi dikelompokkan dalam satu kartu dengan label di kiri dan nilai di kanan agar mudah dipindai. Tombol Edit dan Delete sengaja dipisah, dengan Delete di bawah dan berwarna merah, supaya tidak tertekan secara tidak sengaja.
 
-Layar Auth dibuat sederhana seperti login dan signup pada big company. Ikon mata pada kolom password membantu pengguna memeriksa ketikannya, dan petunjuk minimal 8 karakter ditampilkan langsung di bawah kolom password pada form Register. 
+Layar Auth dibuat sederhana seperti login dan signup pada big company. Ikon mata pada kolom password membantu pengguna memeriksa ketikannya, dan petunjuk minimal 8 karakter ditampilkan langsung di bawah kolom password pada form Register.
 
 ### Rencana Pengembangan
 

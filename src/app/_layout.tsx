@@ -10,6 +10,7 @@ import * as SplashScrreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import '../../global.css';
+import { AuthProvider } from "../providers/AuthProvider";
 
 SplashScrreen.preventAutoHideAsync();
 
@@ -28,9 +29,11 @@ export default function RootLayout() {
 
   if (!loaded && !error) return null;
   return(
-    <TransactionsProvider>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F7F6F2" } }} />
-    </TransactionsProvider>
+    <AuthProvider>
+      <TransactionsProvider>
+        <StatusBar style="dark" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F7F6F2" } }} />
+      </TransactionsProvider>
+    </AuthProvider>
   );
 }
